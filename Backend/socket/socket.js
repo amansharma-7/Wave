@@ -77,7 +77,7 @@ const socketServer = (server) => {
       for (const msg of undelivered) {
         await Message.updateOne(
           { _id: msg._id, status: "sent" },
-          { status: "delivered" }
+          { status: "delivered" },
         );
 
         socket.to(msg.conversationId.toString()).emit("message_status_update", {
@@ -123,7 +123,7 @@ const socketServer = (server) => {
 
         await Message.updateMany(
           { _id: { $in: ids }, status: { $ne: "read" } },
-          { status: "read" }
+          { status: "read" },
         );
 
         socket.to(chatId).emit("message_status_update", {

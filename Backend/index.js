@@ -55,7 +55,7 @@ const connectDB = async (retries = 5) => {
       return;
     } catch (err) {
       logger.warn(
-        `🔁 Retry MongoDB connection (${6 - retries}/5): ${err.message}`
+        `🔁 Retry MongoDB connection (${6 - retries}/5): ${err.message}`,
       );
       retries--;
       await new Promise((res) => setTimeout(res, 5000));
